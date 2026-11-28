@@ -17,12 +17,13 @@ section{scroll-margin-top:90px}.sim{display:grid;grid-template-columns:minmax(0,
 .sim{align-items:start}.camera-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.camera-actions button[aria-pressed=true]{background:var(--green);color:white}.camera-hint{margin:7px 0 0}.photo-result{min-height:1.65em;margin:6px 0 0;font-size:12px;color:var(--green)}.photo-preview{display:block;width:100%;aspect-ratio:2/1;object-fit:contain;background:#23382e;border-radius:8px;margin-top:8px}.photo-preview[hidden]{display:none}.reticle{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);height:19.8%;aspect-ratio:1;border:1px solid white;border-radius:50%;box-shadow:0 0 0 1px #23382e;pointer-events:none;z-index:2}.reticle::after{content:"";position:absolute;inset:50% auto auto 50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:white;box-shadow:0 0 0 1px #23382e}.reticle.ready{border-color:#a5ffbc;background:#a5ffbc33}
 @media(max-width:700px){.hero{grid-template-columns:1fr;gap:16px}}
 .recording-badge{position:absolute;bottom:12px;left:12px;z-index:2;background:#852934;color:white;border-radius:5px;padding:4px 8px;font:700 11px var(--mono);pointer-events:none}.video-download{display:inline-block;margin-top:6px;font-size:12px}.video-download[hidden]{display:none}.orbit-progress{display:grid;gap:4px;margin-top:8px}.orbit-progress[hidden]{display:none}.orbit-progress progress{width:100%;accent-color:var(--green)}.orbit-start{margin-top:8px}
+.youtube-player{display:block;width:100%;max-width:760px;aspect-ratio:16/9;border:0;border-radius:17px;background:var(--ink)}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="#top"><span class="mark" aria-hidden="true">✥</span>ドローン練習場</a>
-<nav class="nav" aria-label="ページ内メニュー"><a href="#sim">操縦体験</a><a href="#basics">基本操作</a><a href="#safety">飛行前の確認</a></nav>
+<nav class="nav" aria-label="ページ内メニュー"><a href="#sim">操縦体験</a><a href="#basics">基本操作</a><a href="#video">動画</a><a href="#safety">飛行前の確認</a></nav>
 </div></header>
 <main class="wrap" id="top">
 <div class="hero"><div><p class="eyebrow" lang="en">DRONE FLIGHT BASICS</p><h1>はじめてのドローン操縦</h1><p>離陸から着陸まで、まずは画面の中で。国土交通省の教則をもとに、基本操作と飛行前の確認を学べます。</p></div><img class="hero-image" src="./output/imagegen/mountain-drone.webp" width="2304" height="1152" alt="緑の山々が連なる谷の上を飛ぶドローン" fetchpriority="high"></div>
@@ -68,6 +69,14 @@ section{scroll-margin-top:90px}.sim{display:grid;grid-template-columns:minmax(0,
 <article class="card"><span class="symbol" aria-hidden="true">↔</span><h3>ロール（エルロン）</h3><p>機体を左右に傾け、機首の向きを保ったまま横に移動します。</p></article>
 </div>
 <p class="hint">練習では入力を離すと、その場で高度を保つように単純化しています。実機の操作モード、離着陸手順、停止時の挙動は機体の取扱説明書で確認してください。</p>
+</section>
+<section class="content" id="video" aria-labelledby="video-title">
+<div class="section-head"><h2 id="video-title">動画</h2></div>
+<iframe class="youtube-player" src="https://www.youtube-nocookie.com/embed/qqtHI_XzEhU" title="YouTube 動画プレーヤー" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+<p class="hint" lang="en">Song: RetroVision - Puzzle [NCS Release]<br>
+Music provided by NoCopyrightSounds<br>
+Free Download/Stream: <a href="https://ncs.io/puzzle">https://ncs.io/puzzle</a></p>
+<p class="hint"><a href="https://youtu.be/qqtHI_XzEhU">YouTubeで見る</a></p>
 </section>
 <section class="content" id="safety">
 <div class="section-head"><h2>飛行前のチェックリスト</h2><output id="progress" class="progress" aria-live="polite">0 / 5 確認</output></div>
