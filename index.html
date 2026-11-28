@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f6f1">
+<title>ドローン練習場｜はじめてのドローン操縦</title>
+<style>
+:root{color-scheme:light;--paper:#f7f6f1;--white:#fffefa;--ink:#192520;--muted:#56635a;--line:#dedfd5;--orange:#f9a65b;--green:#27483b;--mono:ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif;line-height:1.65}a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,.viewport:focus-visible{outline:3px solid #ad561b;outline-offset:4px}
+.wrap{width:min(1160px,calc(100% - 64px));margin:auto}.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}.bar{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:850;white-space:nowrap}.mark{width:34px;height:34px;display:grid;place-items:center;background:var(--orange);border-radius:9px;color:var(--ink);font-size:22px;line-height:1}.nav{display:flex;gap:28px;font-size:13px;font-weight:700}.nav a{text-decoration:none}.nav a:hover,.sources a:hover{text-decoration:underline}.hero{padding:54px 0 32px}.eyebrow{color:#884618;font:700 12px var(--mono);letter-spacing:.15em;margin:0 0 12px;display:flex;align-items:center;gap:8px}.eyebrow::before{content:"";width:8px;height:8px;background:#dc7735;border-radius:50%}h1{font-size:clamp(32px,5vw,65px);letter-spacing:-.065em;line-height:1.15;margin:0 0 16px;font-weight:900}.hero p:last-child{color:var(--muted);margin:0;font-size:15px}
+section{scroll-margin-top:90px}.sim{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(285px,1fr);gap:16px}.stage,.panel,.card,.checklist{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:var(--white)}.stage-head,.stage-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 17px}.stage-head strong{font-size:14px}.status{font-size:12px;color:var(--green);padding:3px 9px;background:#e9f0e7;border-radius:20px;font-weight:700}.viewport{position:relative;height:360px;background:#a9c2a1;overflow:hidden}.viewport canvas{width:100%;height:100%;display:block}.viewport:focus-visible{outline-offset:4px;z-index:1}.hud{position:absolute;top:14px;left:14px;display:flex;gap:7px;pointer-events:none}.metric{background:#23382eea;color:white;border-radius:8px;padding:6px 10px;font-size:10px;min-width:70px}.metric output{display:block;font:700 16px var(--mono);margin-top:3px}.view-label{position:absolute;right:12px;bottom:12px;color:white;background:#23382eea;padding:4px 8px;border-radius:5px;font:700 11px var(--mono);pointer-events:none}.stage-foot{font-size:12px;color:var(--muted);min-height:59px}.reset{white-space:nowrap;border:1px solid var(--line);background:var(--white);border-radius:8px;padding:6px 10px;font-size:12px}.reset:hover,.pad button:hover{background:#f2eee4}
+.panel{padding:19px;display:flex;flex-direction:column}.panel-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.panel h2{font-size:18px;margin:0}.hint{font-size:12px;color:var(--muted);margin:8px 0 16px}.controller{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#f2f3eb;border:1px solid var(--line);border-radius:12px;padding:12px 7px}.stick{text-align:center;font-size:11px;font-weight:750}.pad{display:grid;grid-template-columns:repeat(3,33px);grid-template-rows:repeat(3,32px);justify-content:center;gap:4px;margin:8px 0;touch-action:none}.pad button,.center{display:grid;place-items:center;border-radius:7px}.pad button{background:var(--white);border:1px solid #d7dacd;box-shadow:0 2px #d7dacd;font:700 14px var(--mono);padding:0}.pad button.active{background:var(--orange);box-shadow:none;transform:translateY(2px)}.center{background:#dce3d5;color:#48634f}.up{grid-area:1/2}.down{grid-area:3/2}.left{grid-area:2/1}.right{grid-area:2/3}.center{grid-area:2/2}.stick small{display:block;color:var(--muted);font-weight:500}.lesson{margin:15px 0 0;padding:12px;border-left:3px solid var(--orange);background:#fbf1e4;border-radius:0 8px 8px 0;font-size:12px}.lesson strong{display:block;margin-bottom:3px}.lesson p{margin:0}
+.content{padding-top:58px}.section-head{display:flex;gap:14px;justify-content:space-between;align-items:end;margin-bottom:18px}.section-head h2{font-size:clamp(23px,4vw,34px);letter-spacing:-.045em;margin:0;line-height:1.3}.section-head p{margin:0;color:var(--muted);font-size:13px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{padding:17px}.symbol{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:#f9e7d3;color:#70411f;font-size:20px}.card h3{font-size:15px;margin:11px 0 4px}.card p,.checklist p,.sources{font-size:13px;color:var(--muted);margin:0}.checklist{padding:18px 22px}.checklist label{display:flex;align-items:start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.checklist label small{display:block;color:var(--muted)}input[type=checkbox]{accent-color:var(--green);width:17px;height:17px;flex:none;margin:4px 0 0}.checklist p{margin-top:12px}.progress{font:700 14px var(--mono);color:var(--green)}.sources{margin:40px 0 0;padding:20px 0 34px;border-top:1px solid var(--line)}.sources ul{padding-left:20px;margin-bottom:0}
+@media(max-width:830px){.wrap{width:calc(100% - 32px)}.sim{grid-template-columns:1fr}.panel{max-width:none}.cards{grid-template-columns:repeat(2,1fr)}.viewport{height:320px}}@media(max-width:500px){.bar{min-height:60px;gap:7px}.brand{font-size:12px;gap:5px}.mark{width:25px;height:25px;font-size:16px}.nav{gap:9px;font-size:10px}.hero{padding:38px 0 24px}.viewport{height:270px}.section-head{align-items:start;flex-direction:column;gap:5px}.card{padding:12px}.content{padding-top:42px}.stage-foot{padding:10px}.panel{padding:14px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px}.hero-image{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:17px}
+.sim{align-items:start}.camera-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.camera-actions button[aria-pressed=true]{background:var(--green);color:white}.camera-hint{margin:7px 0 0}.photo-result{min-height:1.65em;margin:6px 0 0;font-size:12px;color:var(--green)}.photo-preview{display:block;width:100%;aspect-ratio:2/1;object-fit:contain;background:#23382e;border-radius:8px;margin-top:8px}.photo-preview[hidden]{display:none}.reticle{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);height:19.8%;aspect-ratio:1;border:1px solid white;border-radius:50%;box-shadow:0 0 0 1px #23382e;pointer-events:none;z-index:2}.reticle::after{content:"";position:absolute;inset:50% auto auto 50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:white;box-shadow:0 0 0 1px #23382e}.reticle.ready{border-color:#a5ffbc;background:#a5ffbc33}
+@media(max-width:700px){.hero{grid-template-columns:1fr;gap:16px}}
+.recording-badge{position:absolute;bottom:12px;left:12px;z-index:2;background:#852934;color:white;border-radius:5px;padding:4px 8px;font:700 11px var(--mono);pointer-events:none}.video-download{display:inline-block;margin-top:6px;font-size:12px}.video-download[hidden]{display:none}.orbit-progress{display:grid;gap:4px;margin-top:8px}.orbit-progress[hidden]{display:none}.orbit-progress progress{width:100%;accent-color:var(--green)}.orbit-start{margin-top:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="#top"><span class="mark" aria-hidden="true">✥</span>ドローン練習場</a>
+<nav class="nav" aria-label="ページ内メニュー"><a href="#sim">操縦体験</a><a href="#basics">基本操作</a><a href="#safety">飛行前の確認</a></nav>
+</div></header>
+<main class="wrap" id="top">
+<div class="hero"><div><p class="eyebrow" lang="en">DRONE FLIGHT BASICS</p><h1>はじめてのドローン操縦</h1><p>離陸から着陸まで、まずは画面の中で。国土交通省の教則をもとに、基本操作と飛行前の確認を学べます。</p></div><img class="hero-image" src="./output/imagegen/mountain-drone.webp" width="2304" height="1152" alt="緑の山々が連なる谷の上を飛ぶドローン" fetchpriority="high"></div>
+<section class="sim" id="sim" aria-labelledby="sim-title">
+<div class="stage">
+<div class="stage-head"><strong id="sim-title">フライトシミュレーター</strong><span class="status" id="status" role="status">地上待機</span></div>
+<div class="viewport" id="viewport" tabindex="0" role="group" aria-label="飛行練習場" aria-describedby="control-hint"><canvas id="map" aria-hidden="true"></canvas><div class="hud"><div class="metric">高度<output id="height" aria-live="off">0.0 m</output></div><div class="metric">機首方位<output id="heading" aria-live="off">000°</output></div><div class="metric">離陸地点から<output id="flight-distance" aria-live="off">0 m</output></div></div><div class="reticle" id="reticle" aria-hidden="true" hidden></div><span class="view-label" id="view-label">練習場</span><span class="recording-badge" id="recording-badge" hidden>● 録画中</span></div>
+<div class="stage-foot"><span>撮影ポイント <output id="photo-score" class="progress">0 / 600 pt</output><br><span id="target-guide"></span></span><button type="button" class="reset" id="reset">↻ リセット</button></div>
+</div>
+<aside class="panel" aria-labelledby="controls-title">
+<div class="panel-top"><h2 id="controls-title">操作パネル</h2><span class="status">モード2</span></div>
+<p class="hint" id="control-hint">練習場を選んでキーを押すか、画面のボタンを長押しします。</p>
+<div class="controller">
+<div class="stick">左スティック<div class="pad"><button class="up" data-key="KeyW">W</button><button class="left" data-key="KeyA">A</button><span class="center" aria-hidden="true">●</span><button class="right" data-key="KeyD">D</button><button class="down" data-key="KeyS">S</button></div><small>上下・旋回</small></div>
+<div class="stick">右スティック<div class="pad"><button class="up" data-key="ArrowUp">↑</button><button class="left" data-key="ArrowLeft">←</button><span class="center" aria-hidden="true">●</span><button class="right" data-key="ArrowRight">→</button><button class="down" data-key="ArrowDown">↓</button></div><small>前後・左右</small></div>
+</div>
+<div class="camera-actions">
+<button type="button" class="reset" id="camera-toggle" aria-pressed="false">機体カメラ（C）</button>
+<button type="button" class="reset" id="video-toggle" aria-pressed="false">動画カメラ（V）</button>
+<button type="button" class="reset" id="tilt-up" aria-label="カメラを上に向ける（Q）" disabled>上（Q）</button>
+<button type="button" class="reset" id="tilt-down" aria-label="カメラを下に向ける（E）" disabled>下（E）</button>
+<button type="button" class="reset" id="shutter" disabled>撮影（Space）</button>
+</div>
+<p class="hint camera-hint">青い目標の 2〜16 m 手前で、A / D とカメラの上下で照準を合わせます。照準が緑になったら撮影します。</p>
+<p class="photo-result" id="photo-result" role="status"></p>
+<div class="lesson" role="status" aria-atomic="true"><strong id="lesson-title"></strong><p id="lesson-text"></p></div>
+<div class="orbit-progress" id="orbit-progress" hidden>
+<progress id="orbit-meter" max="360" value="0" aria-label="すり鉢飛行の周回進捗"></progress>
+<span class="hint camera-hint" id="orbit-guide"></span>
+</div>
+<button type="button" class="reset orbit-start" id="orbit-start">すり鉢飛行を練習</button>
+<img class="photo-preview" id="photo-preview" alt="直前に撮影した機体カメラの画像" hidden>
+<video class="photo-preview" id="video-preview" aria-label="直前に録画した飛行動画" controls playsinline hidden></video>
+<a class="video-download" id="video-download" hidden>動画を保存</a>
+</aside>
+</section>
+<section class="content" id="basics">
+<div class="section-head"><h2>4つの基本操作</h2><p>前後・左右は機首の向きが基準です。</p></div>
+<div class="cards">
+<article class="card"><span class="symbol" aria-hidden="true">↕</span><h3>スロットル</h3><p>ローターの推力を変え、機体を上昇・降下させます。</p></article>
+<article class="card"><span class="symbol" aria-hidden="true">⟳</span><h3>ヨー（ラダー）</h3><p>機体を水平に回し、機首を左や右に向けます。</p></article>
+<article class="card"><span class="symbol" aria-hidden="true">⤢</span><h3>ピッチ（エレベーター）</h3><p>機体を前後に傾け、前進・後退させます。</p></article>
+<article class="card"><span class="symbol" aria-hidden="true">↔</span><h3>ロール（エルロン）</h3><p>機体を左右に傾け、機首の向きを保ったまま横に移動します。</p></article>
+</div>
+<p class="hint">練習では入力を離すと、その場で高度を保つように単純化しています。実機の操作モード、離着陸手順、停止時の挙動は機体の取扱説明書で確認してください。</p>
+</section>
+<section class="content" id="safety">
+<div class="section-head"><h2>飛行前のチェックリスト</h2><output id="progress" class="progress" aria-live="polite">0 / 5 確認</output></div>
+<div class="checklist">
+<label><input type="checkbox"><span><strong>機体登録と手続きを確認</strong><small>機体本体とバッテリーの合計が100 g以上なら、屋外飛行前に機体登録と登録記号の表示を確認します。リモートIDは原則として必要です。</small></span></label>
+<label><input type="checkbox"><span><strong>空域と現地ルールを確認</strong><small>空港周辺、緊急用務空域、地表・水面から150 m以上、人口集中地区に該当するかを確認します。条例や施設管理者のルールも確認します。</small></span></label>
+<label><input type="checkbox"><span><strong>飛行方法と許可・承認の要否を確認</strong><small>日中・目視内で、人や物件から30 m以上を確保するのが原則です。夜間、目視外、催し場所上空などを含め、計画に応じて手続きを確認します。</small></span></label>
+<label><input type="checkbox"><span><strong>天候と周囲を確認</strong><small>風や雨、第三者、電線などの障害物を確認し、安全な離着陸場所を確保します。</small></span></label>
+<label><input type="checkbox"><span><strong>機体と送信機を点検</strong><small>説明書に従い、プロペラの損傷や取り付け、機体と送信機のバッテリー残量などを毎回確認します。</small></span></label>
+<p>実際の飛行前に、予定している場所と飛行方法に適用される最新のルールを公式資料で確認してください。</p>
+</div>
+</section>
+<footer class="sources"><strong>出典 · 国土交通省</strong><ul>
+<li><a href="https://www.mlit.go.jp/common/002010809.pdf">無人航空機の飛行の安全に関する教則（第5版）</a> — 第4章の送信機操作、第5章の点検</li>
+<li><a href="https://www.mlit.go.jp/koku/koku_tk10_000003.html">無人航空機の飛行ルール・緊急用務空域の公示</a></li>
+<li><a href="https://www.mlit.go.jp/koku/koku_fr10_000041.html">飛行禁止空域と飛行の方法</a> ／ <a href="https://www.mlit.go.jp/koku/koku_fr10_000042.html">飛行許可・承認手続</a></li>
+<li><a href="https://www.dips-reg.mlit.go.jp/contents/drs/question.html">ドローン登録システム よくある質問</a></li>
+</ul></footer>
+</main>
+<noscript><p class="wrap">操縦体験を利用するには JavaScript を有効にしてください。</p></noscript>
+<script>
+const select = (selector) => document.querySelector(selector);
+const controlButtons = [...document.querySelectorAll('[data-key]')];
+const keyboard = new Set();
+const pointers = new Map();
+const accessiblePresses = new Map();
+const craft = {x:0, y:0, z:0, yaw:0, pitch:0, roll:0};
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const flightLimit = {x:48, y:12, z:44};
+const photoTargets = [
+  {x:0, y:2.5, z:-12, name:'北の目標', points:100},
+  {x:24, y:3, z:-10, name:'東の目標', points:200},
+  {x:-36, y:4, z:20, name:'南西の目標', points:300}
+];
+const capturedTargets = new Set();
+const totalPoints = photoTargets.reduce((total, target) => total + target.points, 0);
+const cameraFov = 56;
+const cameraTiltLimit = Math.PI / 4;
+let cameraView = false;
+let cameraTilt = 0;
+let videoMode = false;
+let recording;
+let videoUrl;
+let isTargetVisible;
+const lessons = [
+  ['離陸とホバリング', 'W で上昇し、高度 0.8〜1.2 m でキーやボタンを離して 1 秒間ホバリングします。'],
+  ['前進と後退', '空中で ↑ を押して 1 m 以上前進し、↓ で元の位置付近に戻ります。'],
+  ['向きを変えて横移動', 'A または D で機首を 30° 以上回し、その後 ← または → で 1 m 横に移動します。'],
+  ['着陸', 'S を押して高度 0 m まで降下します。'],
+  ['すり鉢飛行', '高度 2〜5 m で黄色の帯に入り、機首を着陸パッドに向けます。A と →、または D と ← を一緒に押して一周します。']
+];
+const orbitLesson = lessons.length - 1;
+const orbitInner = 5;
+const orbitOuter = 9;
+let orbit;
+let lesson = 0;
+let lessonStart = {...craft};
+let hoverTime = 0;
+let flewForward = false;
+let turned = false;
+let lateralDistance = 0;
+let render3D;
+let lastTime = 0;
+const canvas = select('#map');
+const ctx = canvas.getContext('2d');
+const heightOutput = select('#height');
+const headingOutput = select('#heading');
+const distanceOutput = select('#flight-distance');
+const targetGuide = select('#target-guide');
+const statusOutput = select('#status');
+const viewLabel = select('#view-label');
+const reticle = select('#reticle');
+const cameraToggle = select('#camera-toggle');
+const videoToggle = select('#video-toggle');
+const shutter = select('#shutter');
+const tiltUp = select('#tilt-up');
+const tiltDown = select('#tilt-down');
+const photoResult = select('#photo-result');
+const photoPreview = select('#photo-preview');
+const videoPreview = select('#video-preview');
+const videoDownload = select('#video-download');
+const recordingBadge = select('#recording-badge');
+const orbitProgress = select('#orbit-progress');
+const orbitMeter = select('#orbit-meter');
+const orbitGuide = select('#orbit-guide');
+
+function cameraPose() {
+  const sinYaw = Math.sin(craft.yaw);
+  const cosYaw = Math.cos(craft.yaw);
+  const sinTilt = Math.sin(cameraTilt);
+  const cosTilt = Math.cos(cameraTilt);
+  return {
+    x: craft.x + sinYaw * .95,
+    y: craft.y + .4,
+    z: craft.z - cosYaw * .95,
+    rightX: cosYaw, rightZ: sinYaw,
+    forwardX: sinYaw * cosTilt, forwardY: sinTilt, forwardZ: -cosYaw * cosTilt,
+    upX: -sinYaw * sinTilt, upY: cosTilt, upZ: cosYaw * sinTilt
+  };
+}
+
+function cameraOffset(target, pose) {
+  const x = target.x - pose.x;
+  const y = target.y - pose.y;
+  const z = target.z - pose.z;
+  return {
+    side: x * pose.rightX + z * pose.rightZ,
+    up: x * pose.upX + y * pose.upY + z * pose.upZ,
+    depth: x * pose.forwardX + y * pose.forwardY + z * pose.forwardZ,
+    distance: Math.hypot(x, y, z)
+  };
+}
+
+function aimedPhotoTarget() {
+  if (!cameraView || craft.y === 0) return;
+  const pose = cameraPose();
+  return photoTargets.find((target) => {
+    const {side, up, depth, distance} = cameraOffset(target, pose);
+    return distance >= 2 && distance <= 16 && depth > 0
+      && Math.hypot(side, up) <= depth * Math.tan(Math.PI / 30)
+      && (!isTargetVisible || isTargetVisible(target, pose, distance));
+  });
+}
+
+function updateCameraControls() {
+  const recordingActive = recording?.recorder.state === 'recording';
+  shutter.disabled = !cameraView || Boolean(videoMode && recording && !recordingActive);
+  shutter.textContent = videoMode ? (recordingActive ? '録画停止（Space）' : '録画開始（Space）') : '撮影（Space）';
+  recordingBadge.hidden = !recordingActive;
+}
+
+function setCameraMode(mode) {
+  if (mode !== 'video') stopVideo();
+  cameraView = Boolean(mode);
+  videoMode = mode === 'video';
+  cameraToggle.setAttribute('aria-pressed', mode === 'photo');
+  videoToggle.setAttribute('aria-pressed', videoMode);
+  tiltUp.disabled = tiltDown.disabled = !cameraView;
+  reticle.hidden = !cameraView;
+  updateCameraControls();
+}
+
+function toggleCamera(mode) {
+  const current = cameraView ? (videoMode ? 'video' : 'photo') : null;
+  setCameraMode(current === mode ? null : mode);
+}
+
+function adjustCamera(direction) {
+  if (cameraView) {
+    cameraTilt = clamp(cameraTilt + direction * Math.PI / 36, -cameraTiltLimit, cameraTiltLimit);
+  }
+}
+
+function updatePhotoScore() {
+  const points = [...capturedTargets].reduce((total, target) => total + target.points, 0);
+  select('#photo-score').value = `${points} / ${totalPoints} pt`;
+}
+
+function updateTargetGuide() {
+  let nearest;
+  let distance = Infinity;
+  for (const target of photoTargets) {
+    if (capturedTargets.has(target)) continue;
+    const horizontalDistance = Math.hypot(target.x - craft.x, target.z - craft.z);
+    if (horizontalDistance < distance) {
+      nearest = target;
+      distance = horizontalDistance;
+    }
+  }
+  const bearing = nearest ? headingDegrees(Math.atan2(nearest.x - craft.x, craft.z - nearest.z)) : '';
+  const guide = nearest ? `${nearest.name}まで ${Math.round(distance)} m・方位 ${bearing}` : '全目標を撮影済み';
+  if (targetGuide.textContent !== guide) targetGuide.textContent = guide;
+}
+
+function headingDegrees(angle) {
+  const degrees = (Math.round(angle * 180 / Math.PI) + 360) % 360;
+  return `${String(degrees).padStart(3, '0')}°`;
+}
+
+function takePhoto() {
+  if (craft.y === 0) {
+    photoResult.textContent = '離陸してから撮影してください。';
+    return;
+  }
+  const target = aimedPhotoTarget();
+  const image = render3D ? render3D(0) : drawMap();
+  if (image) {
+    photoPreview.src = image.toDataURL('image/webp', .8);
+    photoPreview.hidden = false;
+  }
+  if (!target) {
+    photoResult.textContent = '撮影しました。青い目標に近づいて照準を合わせると得点できます。';
+  } else if (capturedTargets.has(target)) {
+    photoResult.textContent = `${target.name}は撮影済みです。`;
+  } else {
+    capturedTargets.add(target);
+    updatePhotoScore();
+    photoResult.textContent = `${target.name}を撮影。+${target.points} pt${capturedTargets.size === photoTargets.length ? '　全目標を撮影しました！' : ''}`;
+  }
+}
+
+function captureVideoFrame(session, source, now) {
+  if (!source || now - session.lastFrame < 1000 / 30) return;
+  const {width, height} = session.surface;
+  const scale = Math.min(width / source.width, height / source.height);
+  const frameWidth = source.width * scale;
+  const frameHeight = source.height * scale;
+  session.context.fillRect(0, 0, width, height);
+  session.context.drawImage(source, (width - frameWidth) / 2, (height - frameHeight) / 2, frameWidth, frameHeight);
+  session.lastFrame = now;
+}
+
+function stopVideo() {
+  if (recording?.recorder.state === 'recording') recording.recorder.stop();
+  updateCameraControls();
+}
+
+function startVideo() {
+  if (recording) return;
+  if (typeof MediaRecorder !== 'function' || typeof canvas.captureStream !== 'function') {
+    photoResult.textContent = 'このブラウザーでは動画を録画できません。';
+    return;
+  }
+  const source = render3D ? render3D(0) : drawMap();
+  if (!source?.width || !source.height) return;
+  let stream;
+  try {
+    const surface = document.createElement('canvas');
+    const scale = Math.min(1, 1280 / Math.max(source.width, source.height));
+    surface.width = Math.max(2, Math.floor(source.width * scale / 2) * 2);
+    surface.height = Math.max(2, Math.floor(source.height * scale / 2) * 2);
+    stream = surface.captureStream(30);
+    const recorder = new MediaRecorder(stream);
+    const session = {recorder, surface, context:surface.getContext('2d'), lastFrame:-Infinity};
+    const chunks = [];
+    let failed = false;
+    recorder.addEventListener('dataavailable', (event) => {
+      if (event.data.size > 0) chunks.push(event.data);
+    });
+    recorder.addEventListener('error', () => { failed = true; });
+    recorder.addEventListener('stop', () => {
+      for (const track of stream.getTracks()) track.stop();
+      recording = undefined;
+      updateCameraControls();
+      if (failed || !chunks.length) {
+        photoResult.textContent = '録画できませんでした。もう一度お試しください。';
+        return;
+      }
+      const type = recorder.mimeType || chunks[0].type;
+      if (videoUrl) URL.revokeObjectURL(videoUrl);
+      videoUrl = URL.createObjectURL(new Blob(chunks, {type}));
+      videoPreview.src = videoUrl;
+      videoPreview.hidden = false;
+      videoDownload.href = videoUrl;
+      videoDownload.download = type.includes('mp4') ? 'drone-flight.mp4' : 'drone-flight.webm';
+      videoDownload.hidden = false;
+      photoResult.textContent = '録画した動画を再生・保存できます。';
+    });
+    captureVideoFrame(session, source, performance.now());
+    recorder.start(1000);
+    recording = session;
+    photoResult.textContent = '録画中です。もう一度押すと停止します。';
+    updateCameraControls();
+  } catch {
+    for (const track of stream?.getTracks() ?? []) track.stop();
+    photoResult.textContent = '録画を開始できませんでした。';
+  }
+}
+
+function useShutter() {
+  if (!cameraView) return;
+  if (!videoMode) takePhoto();
+  else if (recording?.recorder.state === 'recording') stopVideo();
+  else startVideo();
+}
+
+cameraToggle.addEventListener('click', () => toggleCamera('photo'));
+videoToggle.addEventListener('click', () => toggleCamera('video'));
+tiltUp.addEventListener('click', () => adjustCamera(1));
+tiltDown.addEventListener('click', () => adjustCamera(-1));
+shutter.addEventListener('click', useShutter);
+select('#orbit-start').addEventListener('click', () => {
+  startLesson(orbitLesson);
+  select('#viewport').focus({preventScroll:true});
+});
+
+const controlLabels = {
+  KeyW:'上昇', KeyS:'降下', KeyA:'左旋回', KeyD:'右旋回',
+  ArrowUp:'前進', ArrowDown:'後退', ArrowLeft:'左移動', ArrowRight:'右移動'
+};
+for (const button of controlButtons) {
+  button.setAttribute('aria-label', `${controlLabels[button.dataset.key]}（${button.textContent}）`);
+}
+
+function startLesson(index) {
+  lesson = index;
+  lessonStart = {...craft};
+  hoverTime = 0;
+  flewForward = false;
+  turned = false;
+  lateralDistance = 0;
+  orbit = {angle:null, swept:0, altitude:0};
+  orbitProgress.hidden = lesson !== orbitLesson;
+  orbitMeter.value = 0;
+  orbitGuide.textContent = '';
+  select('#lesson-title').textContent = lessons[lesson]?.[0] ?? 'すべての練習をクリア！';
+  select('#lesson-text').textContent = lessons[lesson]?.[1] ?? 'もう一度練習するには「リセット」を押してください。';
+}
+
+function wrapAngle(angle) {
+  return Math.atan2(Math.sin(angle), Math.cos(angle));
+}
+
+function checkOrbit() {
+  const radius = Math.hypot(craft.x, craft.z);
+  const headingToCenter = Math.atan2(-craft.x, craft.z);
+  let guidance = '';
+  if (craft.y < 2 || craft.y > 5) guidance = '高度を 2〜5 m に合わせます。';
+  else if (radius < orbitInner || radius > orbitOuter) guidance = '着陸パッドから 5〜9 m の黄色の帯に入ります。';
+  else if (Math.abs(wrapAngle(craft.yaw - headingToCenter)) > Math.PI / 8) guidance = '機首を着陸パッドに向けます。';
+  else if (orbit.angle !== null && Math.abs(craft.y - orbit.altitude) > .5) guidance = '同じ高度を保って一周します。';
+
+  if (guidance) {
+    orbit.angle = null;
+    orbit.swept = 0;
+  } else {
+    const angle = Math.atan2(craft.x, craft.z);
+    if (orbit.angle === null) orbit.altitude = craft.y;
+    else orbit.swept += wrapAngle(angle - orbit.angle);
+    orbit.angle = angle;
+  }
+  const swept = Math.abs(orbit.swept) * 180 / Math.PI;
+  if (swept >= 360) {
+    startLesson(lessons.length);
+    select('#lesson-text').textContent = 'すり鉢飛行で一周しました。「すり鉢飛行を練習」で続けて練習できます。';
+    return;
+  }
+  const degrees = Math.floor(swept);
+  if (orbitMeter.value !== degrees) orbitMeter.value = degrees;
+  const text = guidance || `周回 ${degrees}° / 360°`;
+  if (orbitGuide.textContent !== text) orbitGuide.textContent = text;
+}
+
+function checkLesson(dt, active, forward, lateral, previousX, previousY, previousZ) {
+  switch (lesson) {
+    case 0:
+      hoverTime = craft.y >= .8 && craft.y <= 1.2 && active.size === 0 ? hoverTime + dt : 0;
+      if (hoverTime >= 1) startLesson(1);
+      break;
+    case 1: {
+      if (craft.y === 0) break;
+      const dx = craft.x - lessonStart.x;
+      const dz = craft.z - lessonStart.z;
+      const forwardDistance = dx * Math.sin(lessonStart.yaw) - dz * Math.cos(lessonStart.yaw);
+      if (forward > 0 && forwardDistance >= 1) flewForward = true;
+      if (flewForward && forward < 0 && Math.hypot(dx, dz) <= .4) startLesson(2);
+      break;
+    }
+    case 2: {
+      if (craft.y === 0) break;
+      if (!turned) {
+        const yawChange = craft.yaw - lessonStart.yaw;
+        const angle = wrapAngle(yawChange);
+        turned = Math.abs(angle) >= Math.PI / 6;
+        break;
+      }
+      if (lateral !== 0) {
+        lateralDistance += (craft.x - previousX) * Math.cos(craft.yaw)
+          + (craft.z - previousZ) * Math.sin(craft.yaw);
+        if (Math.abs(lateralDistance) >= 1) startLesson(3);
+      }
+      break;
+    }
+    case 3:
+      if (previousY > 0 && craft.y === 0) startLesson(orbitLesson);
+      break;
+    case orbitLesson:
+      checkOrbit();
+      break;
+  }
+}
+
+function clearInput() {
+  keyboard.clear();
+  pointers.clear();
+  accessiblePresses.clear();
+}
+
+select('#reset').addEventListener('click', () => {
+  clearInput();
+  Object.assign(craft, {x:0, y:0, z:0, yaw:0, pitch:0, roll:0});
+  cameraTilt = 0;
+  setCameraMode(null);
+  capturedTargets.clear();
+  updatePhotoScore();
+  photoResult.textContent = '';
+  photoPreview.hidden = true;
+  photoPreview.removeAttribute('src');
+  startLesson(0);
+});
+for (const button of controlButtons) {
+  button.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    button.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, button.dataset.key);
+  });
+  for (const eventName of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    button.addEventListener(eventName, (event) => pointers.delete(event.pointerId));
+  }
+  button.addEventListener('click', (event) => {
+    if (event.detail === 0) accessiblePresses.set(button.dataset.key, performance.now() + 230);
+  });
+}
+const supportedKeys = new Set(controlButtons.map((button) => button.dataset.key));
+document.addEventListener('keydown', (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (!event.target.closest('#viewport, [data-key], .camera-actions')) return;
+  if (supportedKeys.has(event.code)) {
+    event.preventDefault();
+    keyboard.add(event.code);
+  } else if (event.code === 'KeyC' || event.code === 'KeyV') {
+    event.preventDefault();
+    if (!event.repeat) toggleCamera(event.code === 'KeyV' ? 'video' : 'photo');
+  } else if (cameraView && (event.code === 'KeyQ' || event.code === 'KeyE')) {
+    event.preventDefault();
+    adjustCamera(event.code === 'KeyQ' ? 1 : -1);
+  } else if (cameraView && event.code === 'Space' && event.target.closest('#viewport')) {
+    event.preventDefault();
+    if (!event.repeat) useShutter();
+  }
+});
+document.addEventListener('keyup', (event) => keyboard.delete(event.code));
+window.addEventListener('blur', clearInput);
+document.addEventListener('visibilitychange', () => { if (document.hidden) clearInput(); });
+const checks = [...document.querySelectorAll('.checklist input')];
+function updateProgress() {
+  select('#progress').textContent = `${checks.filter((check) => check.checked).length} / ${checks.length} 確認`;
+}
+for (const check of checks) check.addEventListener('change', updateProgress);
+updateProgress();
+startLesson(0);
+
+function drawMap() {
+  if (!ctx) return;
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  const pixelRatio = Math.min(devicePixelRatio, 2);
+  if (canvas.width !== Math.round(width * pixelRatio) || canvas.height !== Math.round(height * pixelRatio)) {
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+  }
+  ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  if (cameraView) {
+    const pose = cameraPose();
+    const focal = height / (2 * Math.tan(cameraFov * Math.PI / 360));
+    const horizon = clamp(height / 2 + Math.tan(cameraTilt) * focal, 0, height);
+    ctx.fillStyle = '#c1d9e7';
+    ctx.fillRect(0, 0, width, horizon);
+    ctx.fillStyle = '#91ab83';
+    ctx.fillRect(0, horizon, width, height - horizon);
+    const radii = lesson === orbitLesson ? [3.2, orbitInner, orbitOuter] : [3.2];
+    for (const radius of radii) {
+      ctx.beginPath();
+      let inView = false;
+      for (let i = 0; i <= 48; i++) {
+        const angle = i * Math.PI / 24;
+        const point = {x:radius * Math.cos(angle), y:.05, z:radius * Math.sin(angle)};
+        const {side, up, depth} = cameraOffset(point, pose);
+        if (depth <= .2) {
+          inView = false;
+          continue;
+        }
+        const x = width / 2 + side * focal / depth;
+        const y = height / 2 - up * focal / depth;
+        if (inView) ctx.lineTo(x, y);
+        else ctx.moveTo(x, y);
+        inView = true;
+      }
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = radius === 3.2 ? '#fffefa' : '#ffdf68';
+      ctx.stroke();
+    }
+    for (const target of photoTargets) {
+      const {side, up, depth} = cameraOffset(target, pose);
+      if (depth <= .2) continue;
+      drawTargetDot(width / 2 + side * focal / depth, height / 2 - up * focal / depth,
+        clamp(focal * .65 / depth, 3, 35), target);
+    }
+    return canvas;
+  }
+  const sky = ctx.createLinearGradient(0, 0, 0, height);
+  sky.addColorStop(0, '#dce7dc');
+  sky.addColorStop(1, '#91ab83');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, width, height);
+  const scale = Math.min(width / 35, height / 18);
+  const project = (x, z, y = 0) => {
+    const dx = x - craft.x;
+    const dz = z - craft.z;
+    return [width / 2 + (dx - dz * .48) * scale, height * .58 + (dz * .63 + dx * .17 - y) * scale];
+  };
+  function line(ax, az, bx, bz) {
+    ctx.beginPath();
+    ctx.moveTo(...project(ax, az));
+    ctx.lineTo(...project(bx, bz));
+    ctx.stroke();
+  }
+  ctx.strokeStyle = '#f0f4e750';
+  for (let i = -60; i <= 60; i += 2) {
+    line(i, -60, i, 60);
+    line(-60, i, 60, i);
+  }
+  function groundCircle(radius, fill, stroke) {
+    ctx.beginPath();
+    for (let i = 0; i <= 64; i++) {
+      const angle = i / 64 * Math.PI * 2;
+      const point = project(Math.cos(angle) * radius, Math.sin(angle) * radius);
+      if (i === 0) ctx.moveTo(...point);
+      else ctx.lineTo(...point);
+    }
+    if (fill) {ctx.fillStyle = fill; ctx.fill();}
+    if (stroke) {ctx.strokeStyle = stroke; ctx.stroke();}
+  }
+  groundCircle(3.6, '#3d5449', '#eff3df');
+  groundCircle(3.2, null, '#f9a65b');
+  if (lesson === orbitLesson) {
+    groundCircle(orbitInner, null, '#ffdf68');
+    groundCircle(orbitOuter, null, '#ffdf68');
+  }
+  for (const target of photoTargets) {
+    const [x, y] = project(target.x, target.z, target.y);
+    drawTargetDot(x, y, 6, target);
+  }
+  const [shadowX, shadowY] = project(craft.x, craft.z);
+  ctx.beginPath();
+  ctx.ellipse(shadowX, shadowY, scale * 1.5, scale * .58, 0, 0, 2 * Math.PI);
+  ctx.fillStyle = '#19252048';
+  ctx.fill();
+  const [x, y] = project(craft.x, craft.z, craft.y + .4);
+  const [noseX, noseY] = project(craft.x + Math.sin(craft.yaw), craft.z - Math.cos(craft.yaw), craft.y + .4);
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(Math.atan2(noseY - y, noseX - x) + Math.PI / 2);
+  ctx.scale(scale / 15, scale / 15);
+  ctx.strokeStyle = '#26342e';
+  ctx.lineWidth = 6;
+  for (const side of [-1, 1]) {
+    for (const end of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(side * 18, end * 13);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(side * 18, end * 13, 7, 0, Math.PI * 2);
+      ctx.fillStyle = '#495a54';
+      ctx.fill();
+    }
+  }
+  ctx.fillStyle = '#f7f6ef';
+  ctx.fillRect(-9, -13, 18, 26);
+  ctx.fillStyle = '#f9a65b';
+  ctx.fillRect(-7, -14, 14, 5);
+  ctx.restore();
+  return canvas;
+}
+
+function drawTargetDot(x, y, radius, target) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fillStyle = capturedTargets.has(target) ? '#347741' : '#0562a3';
+  ctx.fill();
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = '#fffefa';
+  ctx.stroke();
+}
+
+function animate(now) {
+  const dt = lastTime ? Math.min((now - lastTime) / 1000, .05) : 0;
+  lastTime = now;
+  const active = new Set([...keyboard, ...pointers.values()]);
+  for (const [key, until] of accessiblePresses) {
+    if (until > now) active.add(key);
+    else accessiblePresses.delete(key);
+  }
+  const axis = (positive, negative) => Number(active.has(positive)) - Number(active.has(negative));
+  const heightAxis = axis('KeyW', 'KeyS');
+  const forward = axis('ArrowUp', 'ArrowDown');
+  const lateral = axis('ArrowRight', 'ArrowLeft');
+  const yawRate = axis('KeyD', 'KeyA');
+  const {x: previousX, y: previousY, z: previousZ} = craft;
+  craft.y = clamp(craft.y + heightAxis * dt * (heightAxis > 0 ? 2.2 : 1.5), 0, flightLimit.y);
+  if (craft.y > 0) {
+    const turnSpeed = lesson === orbitLesson ? .54 : 1.6;
+    craft.yaw = (craft.yaw + yawRate * dt * turnSpeed + 2 * Math.PI) % (2 * Math.PI);
+    const sin = Math.sin(craft.yaw);
+    const cos = Math.cos(craft.yaw);
+    craft.x = clamp(craft.x + (forward * sin + lateral * cos) * dt * 3.8, -flightLimit.x, flightLimit.x);
+    craft.z = clamp(craft.z + (-forward * cos + lateral * sin) * dt * 3.8, -flightLimit.z, flightLimit.z);
+  }
+  checkLesson(dt, active, forward, lateral, previousX, previousY, previousZ);
+  const smoothing = 1 - Math.exp(-dt * 10);
+  craft.pitch += ((craft.y ? -forward * .24 : 0) - craft.pitch) * smoothing;
+  craft.roll += ((craft.y ? -lateral * .24 : 0) - craft.roll) * smoothing;
+  const heightText = `${craft.y.toFixed(1)} m`;
+  const headingText = headingDegrees(craft.yaw);
+  const distanceText = `${Math.round(Math.hypot(craft.x, craft.z))} m`;
+  const status = craft.y > 0 ? '飛行中' : '地上待機';
+  const target = videoMode ? null : aimedPhotoTarget();
+  const cameraLabel = videoMode ? '動画カメラ' : '機体カメラ';
+  const label = cameraView ? `${cameraLabel} ${Math.round(cameraTilt * 180 / Math.PI)}°` : render3D ? '3D 練習場' : '練習場';
+  if (heightOutput.value !== heightText) heightOutput.value = heightText;
+  if (headingOutput.value !== headingText) headingOutput.value = headingText;
+  if (distanceOutput.value !== distanceText) distanceOutput.value = distanceText;
+  if (statusOutput.textContent !== status) statusOutput.textContent = status;
+  if (viewLabel.textContent !== label) viewLabel.textContent = label;
+  reticle.classList.toggle('ready', Boolean(target && !capturedTargets.has(target)));
+  updateTargetGuide();
+  for (const button of controlButtons) button.classList.toggle('active', active.has(button.dataset.key));
+  const surface = render3D ? render3D(dt) : drawMap();
+  if (recording?.recorder.state === 'recording') captureVideoFrame(recording, surface, now);
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+</script>
+<script type="module">
+import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js').then((THREE) => {
+  const viewport = select('#viewport');
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.domElement.setAttribute('aria-hidden', 'true');
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0xdce7dd, .018);
+  scene.background = new THREE.Color(0xc1d9e7);
+  new THREE.TextureLoader().load('./output/imagegen/practice-sky.webp', (texture) => {
+    texture.mapping = THREE.EquirectangularReflectionMapping;
+    texture.colorSpace = THREE.SRGBColorSpace;
+    scene.background = texture;
+  });
+  const camera = new THREE.PerspectiveCamera(42, 1, .1, 190);
+  const photoCamera = new THREE.PerspectiveCamera(cameraFov, 1, .1, 190);
+  const sky = new THREE.HemisphereLight(0xfbfff3, 0x53654e, 2.1);
+  const sun = new THREE.DirectionalLight(0xfff1d7, 2.8);
+  sun.position.set(-7, 15, 9);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, {left:-18, right:18, top:18, bottom:-18, near:1, far:45});
+  sun.shadow.normalBias = .04;
+  scene.add(sky, sun);
+
+  const material = (color, roughness = .8) => new THREE.MeshStandardMaterial({color, roughness});
+  const grass = material(0x78986b);
+  const charcoal = material(0x283631);
+  const shell = material(0xefeee1, .35);
+  const orange = material(0xf28739);
+  const landing = material(0x485d50);
+  const cream = material(0xe8e9d4);
+  function mesh(parent, geometry, surface, x, y, z, shadows = false) {
+    const object = new THREE.Mesh(geometry, surface);
+    object.position.set(x, y, z);
+    object.castShadow = shadows;
+    object.receiveShadow = true;
+    parent.add(object);
+    return object;
+  }
+
+  mesh(scene, new THREE.BoxGeometry(210, .2, 210), grass, 0, -.13, 0);
+  const grid = new THREE.GridHelper(32, 32, 0xb8c5a5, 0xb8c5a5);
+  grid.material.transparent = true;
+  grid.material.opacity = .32;
+  scene.add(grid);
+  mesh(scene, new THREE.CylinderGeometry(3.7, 3.7, .08, 64), landing, 0, .015, 0);
+  const ring = mesh(scene, new THREE.RingGeometry(3.24, 3.31, 72), orange, 0, .061, 0);
+  ring.rotation.x = -Math.PI / 2;
+  const inner = mesh(scene, new THREE.RingGeometry(2.87, 2.9, 72), cream, 0, .062, 0);
+  inner.rotation.x = -Math.PI / 2;
+  const orbitBand = new THREE.Mesh(
+    new THREE.RingGeometry(orbitInner, orbitOuter, 96),
+    new THREE.MeshBasicMaterial({color:0xffd451, transparent:true, opacity:.43, depthWrite:false})
+  );
+  orbitBand.rotation.x = -Math.PI / 2;
+  orbitBand.position.y = .025;
+  scene.add(orbitBand);
+  for (const x of [-.39, .39]) {
+    mesh(scene, new THREE.BoxGeometry(.13, .012, 1.15), cream, x, .068, 0);
+  }
+  mesh(scene, new THREE.BoxGeometry(.79, .012, .14), cream, 0, .068, 0);
+  for (const x of [-10, 10]) {
+    for (const z of [-8, 8]) {
+      const marker = mesh(scene, new THREE.ConeGeometry(.23, .58, 10), orange, x, .28, z, true);
+      mesh(scene, new THREE.BoxGeometry(.45, .045, .45), charcoal, marker.position.x, .03, marker.position.z);
+    }
+  }
+  const unshot = new THREE.MeshStandardMaterial({color:0x136fa6, emissive:0x08486f});
+  const shot = new THREE.MeshStandardMaterial({color:0x368449, emissive:0x20572b});
+  const targetShell = new THREE.SphereGeometry(.53, 16, 12);
+  const targetRing = new THREE.TorusGeometry(.76, .07, 8, 24);
+  const targetMarkers = photoTargets.map((target) => {
+    const {x, y, z} = target;
+    mesh(scene, new THREE.CylinderGeometry(.065, .1, y, 10), charcoal, x, y / 2, z);
+    const orb = mesh(scene, targetShell, unshot, x, y, z);
+    const ring = mesh(scene, targetRing, cream, x, y, z);
+    ring.rotation.x = Math.PI / 3;
+    return orb;
+  });
+  const photoObstacles = [];
+  const treeMaterials = [material(0x496f51), material(0x63855b), material(0x749561)];
+  const bark = material(0x615b43);
+  const foliage = new THREE.ConeGeometry(1, 1.8, 7);
+  const trunk = new THREE.CylinderGeometry(.09, .16, 1, 7);
+  for (let i = 0; i < 39; i++) {
+    const x = (i - 19) * 1.63;
+    const z = -13 - 5 * (Math.sin(i * 6.7) + 1);
+    const size = 1 + .55 * Math.sin(i * 13.93 + 1);
+    photoObstacles.push(mesh(scene, trunk, bark, x, .5, z));
+    for (let tier = 0; tier < 3; tier++) {
+      const crown = mesh(scene, foliage, treeMaterials[(i + tier) % 3], x, .8 + (tier * .55 + .45) * size, z);
+      crown.scale.setScalar(size * (1 - tier * .15));
+      photoObstacles.push(crown);
+    }
+  }
+  const hill = new THREE.IcosahedronGeometry(1, 1);
+  const hills = material(0x9eb397);
+  for (let i = 0; i < 9; i++) {
+    const ridge = mesh(scene, hill, hills, 11 * i - 44, -1.1, -32 - 3 * (i % 3));
+    ridge.scale.set(13, 4.4 + (i % 3) * 2, 7);
+    photoObstacles.push(ridge);
+  }
+  const sightLine = new THREE.Raycaster();
+  isTargetVisible = (target, pose, distance) => {
+    sightLine.ray.origin.set(pose.x, pose.y, pose.z);
+    sightLine.ray.direction.set(target.x - pose.x, target.y - pose.y, target.z - pose.z).normalize();
+    sightLine.far = distance - .53;
+    return sightLine.intersectObjects(photoObstacles, false).length === 0;
+  };
+
+  const drone = new THREE.Group();
+  const body = new THREE.Group();
+  drone.add(body);
+  scene.add(drone);
+  mesh(body, new THREE.BoxGeometry(.95, .26, 1.48), charcoal, 0, 0, 0, true);
+  const cover = mesh(body, new THREE.CapsuleGeometry(.44, .60, 5, 10), shell, 0, .12, -.05, true);
+  cover.rotation.x = Math.PI / 2;
+  cover.scale.set(1, 1, .46);
+  mesh(body, new THREE.BoxGeometry(.67, .12, .15), orange, 0, .075, -.77, true);
+  mesh(body, new THREE.BoxGeometry(.38, .18, .20), charcoal, 0, -.13, -.68, true);
+  const rotors = [];
+  for (const x of [-1, 1]) {
+    for (const z of [-1, 1]) {
+      const arm = mesh(body, new THREE.BoxGeometry(1.45, .13, .23), charcoal, x * .59, .01, z * .45, true);
+      arm.rotation.y = -x * z * .61;
+      mesh(body, new THREE.CylinderGeometry(.23, .22, .22, 14), z < 0 ? orange : charcoal, x * 1.12, .13, z * .83, true);
+      mesh(body, new THREE.BoxGeometry(.10, .37, .13), charcoal, x * .80, -.13, z * .59, true);
+      const rotor = new THREE.Group();
+      rotor.position.set(x * 1.12, .27, z * .83);
+      body.add(rotor);
+      mesh(rotor, new THREE.BoxGeometry(1.18, .035, .13), charcoal, 0, 0, 0, true);
+      rotors.push(rotor);
+    }
+  }
+
+  canvas.style.display = 'none';
+  renderer.domElement.style.position = 'absolute';
+  renderer.domElement.style.inset = '0';
+  viewport.insertBefore(renderer.domElement, canvas);
+  for (const overlay of viewport.querySelectorAll('.hud, .view-label')) overlay.style.zIndex = '2';
+  renderer.domElement.addEventListener('webglcontextlost', () => {
+    render3D = undefined;
+    isTargetVisible = undefined;
+    renderer.domElement.remove();
+    canvas.style.display = 'block';
+  }, {once:true});
+
+  let width = 0;
+  let height = 0;
+  render3D = (dt) => {
+    const nextWidth = viewport.clientWidth;
+    const nextHeight = viewport.clientHeight;
+    if (nextWidth !== width || nextHeight !== height) {
+      width = nextWidth;
+      height = nextHeight;
+      renderer.setSize(width, height, false);
+      camera.aspect = width / Math.max(height, 1);
+      photoCamera.aspect = camera.aspect;
+      camera.updateProjectionMatrix();
+      photoCamera.updateProjectionMatrix();
+    }
+    drone.position.set(craft.x, craft.y + .37, craft.z);
+    orbitBand.visible = lesson === orbitLesson;
+    drone.rotation.y = -craft.yaw;
+    body.rotation.set(craft.pitch, 0, craft.roll);
+    rotors.forEach((rotor, i) => { if (craft.y > 0) rotor.rotation.y += dt * (i % 2 ? -34 : 34); });
+    targetMarkers.forEach((marker, index) => {
+      marker.material = capturedTargets.has(photoTargets[index]) ? shot : unshot;
+    });
+    if (cameraView) {
+      const pose = cameraPose();
+      photoCamera.position.set(pose.x, pose.y, pose.z);
+      photoCamera.lookAt(pose.x + pose.forwardX, pose.y + pose.forwardY, pose.z + pose.forwardZ);
+      drone.visible = false;
+      renderer.render(scene, photoCamera);
+      drone.visible = true;
+    } else {
+      const distance = Math.max(1, 1.75 / camera.aspect);
+      camera.position.set(craft.x + 10 * distance, craft.y + 5.6 * distance, craft.z + 18 * distance);
+      camera.lookAt(craft.x, craft.y + 1.15, craft.z);
+      renderer.render(scene, camera);
+    }
+    return renderer.domElement;
+  };
+}).catch(() => {
+  // The canvas practice view remains available when WebGL or the CDN is unavailable.
+});
+</script>
+</body>
+</html>
